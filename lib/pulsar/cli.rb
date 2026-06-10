@@ -35,10 +35,14 @@ module Pulsar
       the configured pulsar repository.
     LONGDESC
     option :conf_repo, aliases: '-c'
+    option :conf_branch, aliases: '-b'
     def list
       set_verbosity
       load_config
-      result = Pulsar::List.call(repository: load_option_or_env!(:conf_repo))
+      result = Pulsar::List.call(
+        repository: load_option_or_env!(:conf_repo),
+        branch: load_option_or_env(:conf_branch),
+      )
 
       if result.success?
         result.applications.each do |app, stages|
@@ -57,11 +61,13 @@ module Pulsar
       Capistrano on it.
     LONGDESC
     option :conf_repo, aliases: '-c'
+    option :conf_branch, aliases: '-b'
     def deploy(application, environment)
       set_verbosity
       load_config
       result = Pulsar::Task.call(
         repository: load_option_or_env!(:conf_repo),
+        branch: load_option_or_env(:conf_branch),
         application: application, environment: environment,
         task: 'deploy',
       )
@@ -76,11 +82,13 @@ module Pulsar
 
     desc 'task APPLICATION ENVIRONMENT TASK', 'Run Capistrano task for APPLICATION on ENVIRONMENT'
     option :conf_repo, aliases: '-c'
+    option :conf_branch, aliases: '-b'
     def task(application, environment, task)
       set_verbosity
       load_config
       result = Pulsar::Task.call(
         repository: load_option_or_env!(:conf_repo),
+        branch: load_option_or_env(:conf_branch),
         application: application, environment: environment,
         task: task,
       )
@@ -111,6 +119,11 @@ module Pulsar
       return unless File.exist?(PULSAR_CONF) && File.stat(PULSAR_CONF).readable?
 
       Dotenv.load(PULSAR_CONF) # Load configurations for Pulsar
+    end
+
+    # Optional sibling of load_option_or_env! — returns nil instead of raising.
+    def load_option_or_env(option)
+      options[option] || ENV["PULSAR_#{option.upcase}"]
     end
 
     def load_option_or_env!(option)

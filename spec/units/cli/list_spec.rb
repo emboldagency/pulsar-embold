@@ -22,7 +22,7 @@ RSpec.describe Pulsar::CLI do
         described_instance.list
       end
 
-      it { expect(Pulsar::List).to have_received(:call).with(repository: repo) }
+      it { expect(Pulsar::List).to have_received(:call).with(repository: repo, branch: nil) }
 
       context 'success' do
         subject { -> { described_instance.list } }
@@ -59,7 +59,7 @@ RSpec.describe Pulsar::CLI do
         Pulsar::PULSAR_CONF = old_const
       end
 
-      it { expect(Pulsar::List).to have_received(:call).with(repository: repo) }
+      it { expect(Pulsar::List).to have_received(:call).with(repository: repo, branch: nil) }
 
       context 'success' do
         subject { -> { described_instance.list } }
@@ -98,7 +98,7 @@ RSpec.describe Pulsar::CLI do
         described_instance.list
       end
 
-      it { expect(Pulsar::List).to have_received(:call).with(repository: repo) }
+      it { expect(Pulsar::List).to have_received(:call).with(repository: repo, branch: nil) }
 
       context 'success' do
         subject { -> { described_instance.list } }

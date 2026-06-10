@@ -24,7 +24,7 @@ RSpec.describe Pulsar::CLI do
 
       specify do
         expect(Pulsar::Task).to have_received(:call)
-          .with(repository: repo, application: 'blog', environment: 'production', task: 'deploy:check')
+          .with(repository: repo, branch: nil, application: 'blog', environment: 'production', task: 'deploy:check')
       end
 
       context 'success' do
@@ -49,6 +49,33 @@ RSpec.describe Pulsar::CLI do
       end
     end
 
+    context 'when using --conf-branch' do
+      before do
+        allow(described_instance)
+          .to receive(:options).and_return(conf_repo: repo, conf_branch: 'feature-x')
+        described_instance.task('blog', 'production', 'deploy:check')
+      end
+
+      specify do
+        expect(Pulsar::Task).to have_received(:call)
+          .with(repository: repo, branch: 'feature-x', application: 'blog', environment: 'production', task: 'deploy:check')
+      end
+    end
+
+    context 'when using PULSAR_CONF_BRANCH' do
+      before do
+        allow(described_instance)
+          .to receive(:options).and_return(conf_repo: repo)
+        ENV['PULSAR_CONF_BRANCH'] = 'feature-x'
+        described_instance.task('blog', 'production', 'deploy:check')
+      end
+
+      specify do
+        expect(Pulsar::Task).to have_received(:call)
+          .with(repository: repo, branch: 'feature-x', application: 'blog', environment: 'production', task: 'deploy:check')
+      end
+    end
+
     context 'when using configuration file' do
       let(:options) { {} }
 
@@ -68,7 +95,7 @@ RSpec.describe Pulsar::CLI do
 
       specify do
         expect(Pulsar::Task).to have_received(:call)
-          .with(repository: repo, application: 'blog', environment: 'production', task: 'deploy:check')
+          .with(repository: repo, branch: nil, application: 'blog', environment: 'production', task: 'deploy:check')
       end
 
       context 'success' do
@@ -116,7 +143,7 @@ RSpec.describe Pulsar::CLI do
 
       specify do
         expect(Pulsar::Task).to have_received(:call)
-          .with(repository: repo, application: 'blog', environment: 'production', task: 'deploy:check')
+          .with(repository: repo, branch: nil, application: 'blog', environment: 'production', task: 'deploy:check')
       end
 
       context 'success' do

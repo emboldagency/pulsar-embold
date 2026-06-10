@@ -19,7 +19,7 @@ module Pulsar
 
     def clone_git_repository
       cmd   = 'git clone'
-      opts  = '--quiet --depth 1'
+      opts  = clone_options
       quiet = '>/dev/null 2>&1'
 
       Rake.sh(
@@ -29,13 +29,20 @@ module Pulsar
 
     def clone_github_repository
       cmd   = 'git clone'
-      opts  = '--quiet --depth 1'
+      opts  = clone_options
       quiet = '>/dev/null 2>&1'
       repo  = "git@github.com:#{context.repository}.git"
 
       Rake.sh(
         "#{cmd} #{opts} #{repo} #{context.config_path} #{quiet}",
       )
+    end
+
+    # Branch is optional; without it the clone keeps fetching the default branch.
+    def clone_options
+      opts = '--quiet --depth 1'
+      branch = context.branch.to_s.strip
+      branch.empty? ? opts : "#{opts} --branch #{branch}"
     end
 
     def copy_local_folder

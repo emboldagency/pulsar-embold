@@ -201,6 +201,23 @@ variables yourself:
 export PULSAR_CONF_REPO="gh-user/pulsar-conf"
 ```
 
+### Targeting a branch of the repository
+
+By default a remote repository is cloned at its default branch. To test changes
+on a branch of the configuration repo without a manual local clone, pass an
+optional branch via:
+
+* `-b`/`--conf-branch` command line option
+* `PULSAR_CONF_BRANCH` environment variable
+
+```bash
+PULSAR_CONF_BRANCH=my-branch pulsar task app staging deploy
+# or
+pulsar task app staging deploy --conf-branch my-branch
+```
+
+Local (folder) repositories ignore the branch — the working tree wins.
+
 ## Usage
 
 After the repository is ready, running Pulsar is straightforward. You can either
