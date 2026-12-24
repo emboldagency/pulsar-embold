@@ -25,7 +25,7 @@ RSpec.describe Pulsar::CLI do
 
       specify do
         expect(Pulsar::Task).to have_received(:call)
-          .with(repository: repo, application: 'blog', environment: 'production', task: 'deploy')
+          .with(repository: repo, branch: nil, application: 'blog', environment: 'production', task: 'deploy')
       end
 
       context 'success' do
@@ -70,7 +70,7 @@ RSpec.describe Pulsar::CLI do
 
       specify do
         expect(Pulsar::Task).to have_received(:call)
-          .with(repository: repo, application: 'blog', environment: 'production', task: 'deploy')
+          .with(repository: repo, branch: nil, application: 'blog', environment: 'production', task: 'deploy')
       end
 
       context 'success' do
@@ -119,7 +119,7 @@ RSpec.describe Pulsar::CLI do
 
       specify do
         expect(Pulsar::Task).to have_received(:call)
-          .with(repository: repo, application: 'blog', environment: 'production', task: 'deploy')
+          .with(repository: repo, branch: nil, application: 'blog', environment: 'production', task: 'deploy')
       end
 
       context 'success' do

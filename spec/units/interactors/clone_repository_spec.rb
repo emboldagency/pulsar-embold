@@ -86,6 +86,56 @@ RSpec.describe Pulsar::CloneRepository do
       end
     end
 
+    context 'with a branch' do
+      subject do
+        described_class.call(
+          config_path: run_path,
+          repository: repo,
+          repository_type: type,
+          branch: branch,
+        )
+      end
+
+      let(:branch) { 'feature-x' }
+
+      context 'when repository_type is :git' do
+        let(:type) { :git }
+
+        before do
+          expect(Rake).to receive(:sh)
+            .with(/git clone --quiet --depth 1 --branch #{branch} #{repo} #{run_path}/).ordered
+        end
+
+        it { is_expected.to be_a_success }
+      end
+
+      context 'when repository_type is :github' do
+        let(:type) { :github }
+        let(:repo) { 'github-account/my-conf' }
+
+        let(:github_regex) do
+          /git clone --quiet --depth 1 --branch #{branch} git@github.com:#{repo}.git #{run_path}/
+        end
+
+        before do
+          expect(Rake).to receive(:sh).with(github_regex).ordered
+        end
+
+        it { is_expected.to be_a_success }
+      end
+
+      context 'when repository_type is :folder the branch is ignored' do
+        let(:type) { :folder }
+        let(:repo) { RSpec.configuration.pulsar_conf_path }
+
+        before do
+          expect(FileUtils).to receive(:cp_r).with("#{repo}/.", run_path).ordered
+        end
+
+        it { is_expected.to be_a_success }
+      end
+    end
+
     context 'failure' do
       context 'when no config_path context is passed' do
         subject do
