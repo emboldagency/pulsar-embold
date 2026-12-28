@@ -13,7 +13,10 @@ module Pulsar
         out_redir   = ENV['DRY_RUN'] ? '> /dev/null 2>&1' : nil
         cap_cmd     = "bundle exec cap #{cap_opts}#{context.environment} #{context.task}"
 
-        Rake.sh("#{gemfile_env} #{bundle_env} #{cap_cmd}#{out_redir}")
+        # Without this, a lockfile naming another Bundler version makes Bundler restart and lose BUNDLE_GEMFILE
+        Bundler.with_unbundled_env do
+          Rake.sh("#{gemfile_env} #{bundle_env} #{cap_cmd}#{out_redir}")
+        end
       end
     rescue StandardError
       context_fail! $!.message
