@@ -21,7 +21,7 @@ Gem::Specification.new do |gem|
   gem.require_paths  = ['lib']
 
   # gem.add_development_dependency 'bundler', '>= 2.0'
-  gem.add_dependency 'dotenv', '~> 2.8', '>= 2.8.1'
+  gem.add_dependency 'dotenv', '~> 3.1'
   gem.add_dependency 'interactor', '~> 3.0', '> 3.0'
   gem.add_dependency 'rake', '~> 13.0'
   gem.add_dependency 'thor', '~> 1.3', '>= 1.3.2'
