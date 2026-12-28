@@ -37,6 +37,9 @@ take care, that version is not maintained anymore.
 
 ## Installation
 
+Pulsar needs Ruby 3.0.2 or newer. We use Ruby 4.0 on Macs, and CI runs the specs on 3.0 to 4.1.
+The gems in your configuration repository can need a newer Ruby than Pulsar itself does.
+
 The recommended way to install this fork is from GitHub Packages:
 
 ### Add the GitHub Packages source to your Gemfile:
