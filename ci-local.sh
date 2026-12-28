@@ -12,7 +12,7 @@ if ! docker info &> /dev/null; then
   exit 1
 fi
 
-for ruby_version in 3.0 3.1 3.2 3.3 3.4; do
+for ruby_version in 3.0 3.1 3.2 3.3 3.4 4.0 4.1; do
   echo "Testing Ruby $ruby_version with act..."
   act -j test --matrix ruby-version:$ruby_version
 done
