@@ -135,7 +135,7 @@ module Pulsar
     end
 
     def load_option_or_env!(option)
-      option_name    = "--#{option.to_s.tr!('_', '-')}"
+      option_name    = "--#{option.to_s.tr('_', '-')}"
       env_option     = "PULSAR_#{option.upcase}"
       exception_text = "No value provided for required options '#{option_name}'"
       option_value   = options[option] || ENV[env_option]
