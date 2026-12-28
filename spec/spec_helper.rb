@@ -1,6 +1,7 @@
 require 'support/coverage_setup'
 require 'rspec'
 require 'support/home_setup'
+require 'support/conf_repo_setup'
 require 'stringio'
 require 'fileutils'
 require 'timecop'
