@@ -13,8 +13,8 @@
    ```
 2. Install the required Ruby version (from `.tool-versions` or specify):
    ```sh
-   asdf install ruby 3.4.4
-   asdf global ruby 3.4.4
+   asdf install ruby 4.0.10
+   asdf global ruby 4.0.10
    ```
 
 <!-- ## Node.js, PHP, etc.
@@ -27,7 +27,7 @@
 ## Project setup
 - Create a `.tool-versions` file in your repo root:
   ```
-  ruby 3.4.4
+  ruby 4.0.10
   ```
   <!-- ```
   ruby 3.2.2
